@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personality Prediction Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --extrovert: #7209b7;
+            --introvert: #4895ef;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: var(--dark);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .result-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .result-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .result-card.extrovert {
+            background: linear-gradient(135deg, rgba(114,9,183,0.1) 0%, rgba(255,255,255,1) 100%);
+            border: 1px solid rgba(114,9,183,0.2);
+        }
+        
+        .result-card.introvert {
+            background: linear-gradient(135deg, rgba(72,149,239,0.1) 0%, rgba(255,255,255,1) 100%);
+            border: 1px solid rgba(72,149,239,0.2);
+        }
+        
+        .result-card h2 {
+            font-weight: 500;
+            color: #6c757d;
+            margin-bottom: 0.5rem;
+        }
+        
+        .personality {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+        
+        .extrovert .personality {
+            color: var(--extrovert);
+        }
+        
+        .introvert .personality {
+            color: var(--introvert);
+        }
+        
+        .result-card p {
+            font-size: 1.1rem;
+            color: #6c757d;
+        }
+        
+        .traits {
+            margin: 2rem 0;
+        }
+        
+        .traits h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-weight: 600;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 0.5rem;
+        }
+        
+        .traits ul {
+            list-style: none;
+        }
+        
+        .traits li {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .feature-name {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+        
+        .importance {
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .importance-bar {
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            margin: 2rem 0;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .info {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .info h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .info p {
+            color: #6c757d;
+            line-height: 1.7;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .personality {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container result-container">
+        <h1>Your Personality Prediction</h1>
+        
+        <div class="result-card {{ 'extrovert' if personality == 'Extrovert' else 'introvert' }}">
+            <h2>You are likely an</h2>
+            <div class="personality">{{ personality }}</div>
+            <p>with {{ confidence }}% confidence</p>
+        </div>
+        
+        <div class="traits">
+            <h3>Key Factors in This Prediction:</h3>
+            <ul>
+                {% for feature, importance in feature_importance.items() %}
+                <li>
+                    <span class="feature-name">{{ feature.replace('_', ' ').title() }}</span>
+                    <span class="importance">{{ "%.2f"|format(importance * 100) }}%</span>
+                    <div class="importance-bar" style="width: {{ importance * 100 }}%"></div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <a href="/" class="btn">Try Another Prediction</a>
+        
+        <div class="info">
+            <h3>About {{ personality }}s</h3>
+            {% if personality == 'Extrovert' %}
+            <p>Extroverts tend to be outgoing, talkative, and energized by social interaction. They often enjoy being in large groups and seek out social stimulation.</p>
+            {% else %}
+            <p>Introverts tend to be more reserved, enjoy solitude, and feel drained after too much social interaction. They often prefer deep conversations with a few close friends over large gatherings.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

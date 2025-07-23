@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personality Prediction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --danger: #f72585;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        p {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #6c757d;
+        }
+        
+        .error {
+            background-color: #ffebee;
+            color: var(--danger);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--danger);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+        
+        button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 640px) {
+            .container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Personality Prediction</h1>
+        <p>Discover if you're an Introvert or Extrovert based on your social behavior</p>
+        
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+        
+        <form action="/predict" method="POST">
+            <div class="form-group">
+                <label for="time_alone">How many hours per day do you typically spend alone?</label>
+                <input type="number" id="time_alone" name="time_alone" step="0.1" min="0" max="24" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="stage_fear">Do you experience stage fear or public speaking anxiety?</label>
+                <select id="stage_fear" name="stage_fear" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="social_events">How many social events do you attend per week?</label>
+                <input type="number" id="social_events" name="social_events" min="0" max="20" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="going_outside">How often do you go outside your home per week?</label>
+                <input type="number" id="going_outside" name="going_outside" min="0" max="20" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="drained">Do you typically feel drained after social interactions?</label>
+                <select id="drained" name="drained" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="friends_circle">How many close friends do you have?</label>
+                <input type="number" id="friends_circle" name="friends_circle" min="0" max="50" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="post_frequency">How often do you post on social media per week?</label>
+                <input type="number" id="post_frequency" name="post_frequency" min="0" max="50" required>
+            </div>
+            
+            <button type="submit">Predict Personality</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Take our personality test to discover if you're more introverted or extroverted using advanced machine learning models">
+    <title>Personality Prediction - Introvert or Extrovert Test</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #3f37c9;
+            --text: #2b2d42;
+            --text-light: #8d99ae;
+            --background: #f8f9fa;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .home-container {
+            padding: 3rem 4rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 2rem;
+            background-color: var(--card-bg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            font-size: 2.5rem;
+            line-height: 1.2;
+        }
+        
+        p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+        
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 2.5rem;
+        }
+        
+        .start-btn {
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            width: 300px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.25);
+        }
+        
+        .btn-rf {
+            background-color: var(--primary);
+        }
+        
+        .btn-rf:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(67, 97, 238, 0.3);
+        }
+        
+        .small-text {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+        
+        .decoration {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(67, 97, 238, 0) 100%);
+            z-index: 0;
+        }
+        
+        .decoration-1 {
+            top: -80px;
+            right: -80px;
+        }
+        
+        .decoration-2 {
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .home-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .start-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="home-container">
+        <div class="decoration decoration-1"></div>
+        <div class="decoration decoration-2"></div>
+        
+        <div class="content">
+            <h1>Discover Your Personality Type</h1>
+            <p>Our scientifically-validated assessment analyzes your social behavior patterns to determine where you fall on the introversion-extroversion spectrum. Using advanced machine learning models, we provide accurate insights into your personality traits.</p>
+            
+            <div class="btn-container">
+                <a href="/home" class="start-btn btn-rf">Take the Personality Test</a>
+            </div>
+            
+            <p class="small-text">
+                Note: This assessment uses machine learning algorithms trained on psychological research to evaluate personality traits. Results may vary slightly between different models.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
